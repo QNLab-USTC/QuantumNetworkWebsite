@@ -1,0 +1,19 @@
+{{ with .Params.research }}
+<section class="lab-section lab-research" id="research" aria-labelledby="lab-research-title">
+  <div class="lab-shell">
+    <h2 class="lab-section-title" id="lab-research-title">{{ i18n "lab_research" }}</h2>
+    <div class="lab-research-grid">
+      {{ range $area := . }}
+        {{ with site.GetPage $area.page }}
+          <a class="lab-research-card" href="{{ .RelPermalink }}">
+            <span class="lab-research-icon" aria-hidden="true"><i class="{{ $area.icon }}"></i></span>
+            <h3>{{ $area.title }}</h3>
+            <p>{{ $area.description }}</p>
+            <span class="lab-card-arrow" aria-hidden="true">→</span>
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

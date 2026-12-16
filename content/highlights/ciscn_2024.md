@@ -1,6 +1,7 @@
 ---
 title: "2024 National College Student Information Security Contest"
 date: 2024-09-02T19:30:18+08:00
+highlightDate: "2024-09-02"
 draft: false
 image: "/images/ciscn_2024_1.png"
 ---

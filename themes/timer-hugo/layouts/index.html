@@ -1,13 +1,27 @@
 {{ define "main" }}
 
-{{ partial "banner.html" . }}
+<main class="lab-home">
+  {{ partial "banner.html" . }}
+  {{ partial "about.html" . }}
+  {{ partial "lab/research.html" . }}
+  {{ partial "portfolio.html" . }}
+  {{ partial "lab/home-archives.html" . }}
+  {{ partial "feature.html" . }}
 
-{{ partial "about.html" . }}
+  <section class="lab-section" aria-labelledby="explore-title">
+    <div class="lab-shell">
+      <h2 class="lab-section-title" id="explore-title">{{ i18n "lab_explore" }}</h2>
+      <ul class="lab-quick-links">
+        {{ range slice "team" "projects" }}
+          {{ range where site.Menus.main "Identifier" . }}
+            <li><a href="{{ .URL | relLangURL }}">{{ .Name }} <span aria-hidden="true">→</span></a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+  </section>
 
-{{ partial "portfolio.html" . }}
-
-{{ partial "feature.html" . }}
-
-{{ partial "cta.html" . }}
+  {{ partial "cta.html" . }}
+</main>
 
 {{ end }}

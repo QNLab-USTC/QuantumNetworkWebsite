@@ -1,55 +1,47 @@
-<section class="top-bar animated-header">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-12">
-				<nav class="navbar navbar-expand-lg navbar-light bg-light">
-					<a class="navbar-brand" href="{{ .Site.BaseURL }}">
-						<!-- <img src="{{ .Site.Params.logo | absURL }}"  alt="{{ .Site.Title }}"> -->
-						<h4>{{ .Site.Title }}</h4>
-					</a>
-					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-						aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
-						<span class="navbar-toggler-icon"></span>
-					</button>
+<header class="lab-header">
+  <nav class="navbar navbar-expand-xl navbar-light lab-shell lab-nav" aria-label="{{ i18n "lab_navigation" }}">
+    <a class="navbar-brand lab-brand" href="{{ .Site.Home.RelPermalink }}">
+      {{ with .Site.Params.logo }}
+        <img src="{{ . | relURL }}" alt="" width="882" height="317">
+      {{ end }}
+      <span>{{ .Site.Title }}</span>
+    </a>
 
-					<div class="collapse navbar-collapse" id="navigation">
-						<ul class="navbar-nav ml-auto">{{ range site.Menus.main }}
-							{{ if .HasChildren }}
-							<li class="nav-item dropdown">
-								<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true"
-									aria-expanded="false">
-									{{ .Name }}
-								</a>
-								<div class="dropdown-menu">
-									{{ range .Children }}
-									<a class="dropdown-item"
-										href="{{if .Pre}}{{site.BaseURL | absLangURL}}{{.Pre}}{{ .URL }}{{else}}{{.URL | absLangURL}}{{end}}">{{ .Name }}</a>
-									{{ end }}
-								</div>
-							</li>
-							{{ else }}
-							<li class="nav-item">
-								<a class="nav-link"
-									href="{{if .Pre}}{{site.BaseURL | absLangURL}}{{.Pre}}{{ .URL }}{{else}}{{.URL | absLangURL}}{{end}}">{{ .Name }}</a>
-							</li>
-							{{ end }}
-							{{ end }}
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
+      aria-controls="navigation" aria-expanded="false" aria-label="{{ i18n "lab_toggle_navigation" }}">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
 
-							{{if eq .Site.Language.Lang "en"}}
-							<li class="nav-item">
-								<a class="nav-link"
-									href="{{absURL  "zh"}}">中文</a>
-							</li>
-							{{else}}
-							<li class="nav-item">
-								<a class="nav-link"
-									href="{{absURL ""}}">English</a>
-							</li>
-							{{end}}
-						</ul>
-					</div>
-				</nav>
-			</div>
-		</div>
-	</div>
-</section>
+    <div class="collapse navbar-collapse" id="navigation">
+      <ul class="navbar-nav">
+        {{ range site.Menus.main }}
+          {{ $href := .URL | relLangURL }}
+          {{ if .Pre }}{{ $href = printf "%s%s%s" (site.BaseURL | absLangURL) .Pre .URL }}{{ end }}
+          {{ $active := eq (strings.TrimSuffix "/" $.RelPermalink) (strings.TrimSuffix "/" $href) }}
+          <li class="nav-item{{ if .HasChildren }} dropdown{{ end }}">
+            {{ if .HasChildren }}<div class="lab-nav-group">{{ end }}
+            <a class="nav-link" href="{{ $href }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ if .HasChildren }}
+              <button class="lab-submenu-toggle dropdown-toggle dropdown-toggle-split" type="button"
+                data-toggle="dropdown" aria-expanded="false" aria-label="{{ i18n "lab_submenu" (dict "Name" .Name) }}"></button>
+                <div class="dropdown-menu">
+                  {{ range .Children }}
+                    <a class="dropdown-item" href="{{ if .Pre }}{{ site.BaseURL | absLangURL }}{{ .Pre }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}">{{ .Name }}</a>
+                  {{ end }}
+                </div>
+              </div>
+            {{ end }}
+          </li>
+        {{ end }}
+
+        {{ range .Site.Home.Translations }}
+          <li class="nav-item lab-language">
+            <a class="nav-link" href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">
+              {{ .Language.LanguageName }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </nav>
+</header>

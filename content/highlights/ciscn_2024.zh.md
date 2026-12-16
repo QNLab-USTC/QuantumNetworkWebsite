@@ -1,6 +1,7 @@
 ---
 title: "2024 第十七届全国大学生信息安全竞赛作品赛"
 date: 2024-09-02T19:29:51+08:00
+highlightDate: "2024-09-02"
 draft: false
 image: "/images/ciscn_2024_1.png"
 ---

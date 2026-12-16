@@ -1,0 +1,8 @@
+{{ $data := dict }}
+{{ $version := split (string hugo.Version) "." }}
+{{ if or (gt (int (index $version 0)) 0) (ge (int (index $version 1)) 156) }}
+  {{ $data = hugo.Data }}
+{{ else }}
+  {{ $data = site.Data }}
+{{ end }}
+{{ return $data }}

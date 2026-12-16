@@ -1,0 +1,24 @@
+<div class="lab-card-grid">
+  {{ range .entries }}
+    {{ $date := .date }}
+    {{ with .page }}
+      <article class="lab-card">
+        <a href="{{ .RelPermalink }}">
+          {{ with .Params.image }}
+            <div class="lab-card-media">
+              <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
+            </div>
+          {{ end }}
+          <div class="lab-card-content">
+            {{ with $date }}
+              <time class="lab-entry-date" datetime="{{ . }}">{{ . }}</time>
+            {{ end }}
+            {{ if $.archive }}<h2>{{ .Title }}</h2>{{ else }}<h3>{{ .Title }}</h3>{{ end }}
+            {{ with .Params.caption }}<p>{{ . }}</p>{{ end }}
+            <span class="lab-card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </article>
+    {{ end }}
+  {{ end }}
+</div>

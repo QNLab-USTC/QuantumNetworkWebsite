@@ -1,0 +1,8 @@
+{{ $highlights := slice }}
+{{ range .RegularPages }}
+  {{ $highlights = $highlights | append (dict
+    "page" .
+    "filename" (lower .File.LogicalName)
+    "date" (.Params.highlightDate | default "")) }}
+{{ end }}
+{{ return sort (sort $highlights "filename" "asc") "date" "desc" }}

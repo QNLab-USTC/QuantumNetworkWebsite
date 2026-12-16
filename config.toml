@@ -9,7 +9,7 @@ pagerSize = 8
 
 [params]
 home = "Home"
-logo = "images/team.png"
+logo = "images/logo.png"
 # Meta data
 description = "Our research group focusing quantum networks"
 author = "Infonet, USTC"
@@ -26,6 +26,7 @@ contactFormAction = "#" # contact form works with https://formspree.io
 ####### 英文页面配置
 [languages.en]
 weight = 1
+languageName = "English"
 [languages.en.params]
     home = "Home"
     dateFormat = "2 January 2006"
@@ -50,9 +51,6 @@ title = "Cyber Security"
 [params.about]
 enable = true
 title = "Our Group"
-content = """
-Quantum Network Research Group is established in 2018 and located at the University of Science and Technology of China (USTC). Our group is one of the earliest scientific research teams engaged in cutting-edge research on quantum networks in China. Our group is dedicated to the research of key technologies such as routing planning, request scheduling and resource allocation for future quantum networking, and has published a series of representative theoretical results and independently developed a system-level quantum network simulation platform, which provides a complete set of solutions from quantum operation, quantum network protocol stack, network deployment, and performance analysis for the problem that quantum networks are difficult to deploy and verify on a large scale."""
-image = "images/team.png"
 
 # Call to Action
 [params.cta]
@@ -66,20 +64,11 @@ btnURL = "mailto:kpxue@ustc.edu.cn"
 [params.portfolio]
 enable = true
 title = "Highlights"
-subtitle = """
-Currently, with the development of quantum devices and quantum information technology, quantum networking has gradually become possible and has the promise of providing wide-area services for quantum applications such as quantum teleportation and distributed quantum computing. However, limited by the communication distance and processing capability of quantum nodes, current quantum networks are characterized by weak capacity, low efficiency, and difficult to guarantee the quality of service. Comparing the development of quantum network to rail transit construction, the current quantum network is only a preliminary solution to the preliminary infrastructure construction problem. How to deal with the source-destination optimal path selection, peak user demand differentiation services and different regional rail train trips allocation, etc. become the key issues to be solved in the future development of quantum network.
-
-
-Here are some recent works, papers, and other recent situation of our team."""
 
 # social icon
 # [[params.socialIcon]]
 # icon = "ion-social-ma"
 # url = "#"
-
-[[params.socialIcon]]
-icon = "ion-social-mail"
-url = "#"
 
 # [[params.socialIcon]]
 # icon = "ion-social-linkedin"
@@ -92,6 +81,7 @@ url = "#"
 
 [[menu.main]]
     name = "Publication"
+    identifier = "publication"
     url = "publication"
     weight = 2
 
@@ -115,11 +105,13 @@ url = "#"
 
 [[menu.main]]
     name = "News"
+    identifier = "news"
     url = "news/"
     weight = 5
 
 [[menu.main]]
     name = "Our Team"
+    identifier = "team"
     url = "team"
     weight = 7
 
@@ -132,6 +124,8 @@ url = "#"
 ####### 中文页面配置
 [languages.zh]
 weight = 2
+languageName = "中文"
+title = "中国科学技术大学量子信息网络研究团队"
 [languages.zh.params]
     home = "主页"
     dateFormat = "2006/01/02"
@@ -145,13 +139,6 @@ weight = 2
 [languages.zh.params.about]
 enable = true
 title = "团队简介"
-content = """
-&emsp;&emsp;当前随着量子器件与量子信息技术的发展，量子组网逐渐成为可能，并有有望为隐形传态、分布式量子计算等量子应用提供广域范围服务。然而，受限于量子节点的通信距离与处理能力，当前的量子网络具有能力弱，效率低，服务质量难以保证的特点。将量子网络发展类比于轨道交通建设，当前的量子网络只是初步解决了前期的基础设施建设问题，如何应对源-目的最优路径选择、高峰期用户需求区分服务与不同区域轨道列车车次分配等成为未来量子网络发展亟待解决的关键问题。
-
-<br />
-
-&emsp;&emsp;中国科学技术大学量子信息网络研究团队成立于2018年，是我国最早一批从事量子网络前沿研究的科研团队。团队致力于研究未来量子组网的路由规划、请求调度与资源分配等关键技术研究，已发表了一系列代表性理论成果，并自主开发了系统级量子网络仿真平台，该平台针对量子网络难以大规模部署验证的问题，提供了从量子操作、量子网络协议栈、网络部署、性能分析等一整套完整解决方案。"""
-image = "images/team.png"
 
 [[languages.zh.params.banner.flipText]]
 title = "量子网络"
@@ -169,17 +156,17 @@ btnURL = "mailto:kpxue@ustc.edu.cn"
 
 [languages.zh.params.portfolio]
 enable = true
-title = "新闻"
-subtitle = "1.量子网络仿真 2.路由算法设计 ... 这里是我们团队最新的工作、论文或其他信息："
+title = "研究亮点"
 
 [[languages.zh.menu.main]]
     name = "主页"
     pre = ""
-    url = "https://qnlab-ustc.com/"
+    url = "/"
     weight = 1
 
 [[languages.zh.menu.main]]
     name = "论文/专著"
+    identifier = "publication"
     url = "/publication/"
     weight = 2
 
@@ -203,11 +190,13 @@ subtitle = "1.量子网络仿真 2.路由算法设计 ... 这里是我们团队�
 
 [[languages.zh.menu.main]]
     name = "新闻"
+    identifier = "news"
     url = "/news"
     weight = 5
 
 [[languages.zh.menu.main]]
     name = "团队建设"
+    identifier = "team"
     url = "/team"
     weight = 7
 

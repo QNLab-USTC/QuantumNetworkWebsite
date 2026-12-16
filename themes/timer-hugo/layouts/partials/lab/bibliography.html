@@ -1,0 +1,11 @@
+{{ $citations := dict }}
+{{ $source := replace (readFile "content/publications.bib") "\r\n" "\n" }}
+{{ range after 1 (split (print "\n" $source) "\n@") }}
+  {{ $entry := print "@" (trim . " \t\n") }}
+  {{ range findRESubmatch `^@\w+\s*[{(]\s*([^,\s]+)\s*,` $entry 1 }}
+    {{ $key := index . 1 }}
+    {{ if isset $citations $key }}{{ errorf "Duplicate BibTeX key: %s" $key }}{{ end }}
+    {{ $citations = merge $citations (dict $key $entry) }}
+  {{ end }}
+{{ end }}
+{{ return $citations }}

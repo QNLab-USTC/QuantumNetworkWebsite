@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{ $archive := .Params.archive }}
+{{ $groups := partial "lab/archive-groups.html" . }}
+{{ $citations := dict }}
+{{ if eq $archive "publications" }}
+  {{ $citations = partial "lab/bibliography.html" . }}
+{{ end }}
+<main class="lab-archive">
+  <header class="lab-archive-header">
+    <div class="lab-shell">
+      <h1>{{ .Title }}</h1>
+    </div>
+  </header>
+
+  <div class="lab-shell lab-archive-content">
+    <nav aria-label="Archive sections">
+      <ul class="lab-archive-nav">
+        {{ range $groups }}
+          <li><a href="#{{ lower .year }}">{{ .year }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+
+    {{ range $groups }}
+      {{ $year := lower .year }}
+      <section class="lab-archive-group" id="{{ $year }}" aria-labelledby="archive-{{ $year }}">
+        <h2 class="lab-section-title" id="archive-{{ $year }}">{{ .year }}</h2>
+        {{ if eq $archive "news" }}
+          <ol class="lab-news-list">
+            {{ range .entries }}
+              {{ partial "lab/news-entry.html" (dict "year" $year "entry" .) }}
+            {{ end }}
+          </ol>
+        {{ else if eq $archive "publications" }}
+          <ul class="lab-paper-list">
+            {{ range .entries }}
+              {{ partial "lab/publication-entry.html" (dict "paper" . "bibtex" (index $citations .id)) }}
+            {{ end }}
+          </ul>
+        {{ else if eq $archive "patents" }}
+          <ul class="lab-paper-list" lang="zh">
+            {{ range .entries }}
+              <li class="lab-paper">
+                <h3>{{ .title }}</h3>
+                <p class="lab-paper-authors">发明人：{{ .inventors }}</p>
+                <p class="lab-patent-number">专利号：<strong>{{ .number }}</strong></p>
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+
+  {{ partial "cta.html" . }}
+</main>
+{{ if $citations }}
+  <dialog class="lab-citation" aria-labelledby="citation-heading">
+    <div class="lab-citation-panel">
+      <h2 id="citation-heading">BibTeX</h2>
+      <pre tabindex="0"></pre>
+      <div class="lab-citation-actions">
+        <span class="lab-copy-status" role="status"></span>
+        <button type="button" data-citation-copy>Copy</button>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+  <script src="{{ "js/citations.js" | relURL }}" defer></script>
+{{ end }}
+{{ end }}

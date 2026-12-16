@@ -1,28 +1,25 @@
-{{ "<!-- Footer Section Start -->" | safeHTML }}
-<footer id="footer">
-  <div class="container">
-    <div class="row content-justify-between">
-      <div class="col-md-8 col-12 text-center text-lg-left text-md-left">
-        <p>Copyright 2018 - 2023  Infonet@USTC. All Rights Reserved.</p>
-        <p class="copyright">Theme Copyright:
-          <span> 2022 (c)
-          </span> design and developed by
-          <a href="http://www.Themefisher.com" target="_blank">Themefisher</a>
-          and modified by Lutong Chen.
-        </p>
-      </div>
-      <div class="col-md-4 col-12">
-        {{ "<!-- Social Media -->" | safeHTML }}
-        <ul class="social text-center text-md-right text-lg-right">
-          {{ range .Site.Params.socialIcon }}
-          <li><a href="{{ .url | safeURL }}"><i class="{{ .icon }}"></i></a></li>
-          {{ end }}
-        </ul>
-      </div>
+<footer class="lab-footer" id="footer">
+  <div class="lab-shell lab-footer-inner">
+    <div>
+      <p>Copyright 2018-2026 Infonet@USTC. All Rights Reserved.</p>
+      <p class="lab-footer-credit">Theme Copyright: 2022 (c) design and developed by
+        <a href="https://www.themefisher.com" target="_blank" rel="noopener">Themefisher</a>
+        and modified by Lutong Chen and Yuqi Yang.
+      </p>
     </div>
+    {{ with .Site.Params.socialIcon }}
+      <ul class="lab-footer-social">
+        {{ range . }}
+          <li>
+            <a href="{{ .url | safeURL }}" aria-label="{{ .label | default $.Site.Params.cta.btnText }}">
+              <i class="{{ .icon }}" aria-hidden="true"></i>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
   </div>
 </footer>
-{{ "<!-- footer section end -->" | safeHTML }}
 
 {{ "<!-- jquery -->" | safeHTML }}
 <script src="{{ `plugins/jQurey/jquery.min.js` | absURL }}"></script>

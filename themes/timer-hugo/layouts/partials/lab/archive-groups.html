@@ -1,0 +1,65 @@
+{{ $archive := .Params.archive }}
+{{ $groups := slice }}
+{{ $venues := dict }}
+{{ if eq $archive "publications" }}
+  {{ $venues = readFile "static/venues.json" | transform.Unmarshal }}
+{{ end }}
+{{ $markdown := replace .RawContent "\r\n" "\n" | replaceRE `(?m)^[ \t]+|[ \t]+$` "" }}
+{{ range after 1 (split (print "\n" $markdown) "\n## ") }}
+  {{ $year := index (split . "\n") 0 }}
+  {{ $entries := slice }}
+  {{ if eq $archive "news" }}
+    {{ range after 1 (split . "\n- ") }}
+      {{ $item := trim . " \t\n" }}
+      {{ $month := index (split $item " ") 0 }}
+      {{ if not (findRE `^(0?[1-9]|1[0-2])$` $month) }}
+        {{ errorf "Invalid month in news for %s: %s" $year $item }}
+      {{ end }}
+      {{ $body := trim (strings.TrimPrefix $month $item) " \t" }}
+      {{ $entries = $entries | append (dict "month" (int (strings.TrimPrefix "0" $month)) "body" $body) }}
+    {{ end }}
+    {{ $entries = sort $entries "month" "desc" }}
+  {{ else }}
+    {{ range after 1 (split . "\n### ") }}
+      {{ $lines := findRE `[^\n]+` . }}
+      {{ $heading := index $lines 0 }}
+      {{ if lt (len $lines) 3 }}
+        {{ errorf "Incomplete %s entry in %s: %s" $archive $year $heading }}
+      {{ else if eq $archive "patents" }}
+        {{ $entries = $entries | append (dict "title" $heading "inventors" (index $lines 1) "number" (index $lines 2)) }}
+      {{ else }}
+        {{ $title := replaceRE `\s+\{#[^}]+\}$` "" $heading }}
+        {{ $id := trim (strings.TrimPrefix $title $heading) " {#}" | default (anchorize $title) }}
+        {{ $venue := index $lines 2 }}
+        {{ $abbr := "" }}
+        {{ if ne $year "Preprints" }}
+          {{ $name := replaceRE `^\*\*(.+?)\*\*.*` "$1" $venue }}
+          {{ $abbr = index $venues $name }}
+          {{ range findRESubmatch `\(([A-Z][A-Za-z0-9-]+)(?: [0-9]{4})?\)` $name 1 }}
+            {{ $abbr = index . 1 }}
+          {{ end }}
+          {{ if not $abbr }}{{ warnf "Missing venue abbreviation for %s in static/venues.json" $name }}{{ end }}
+        {{ end }}
+        {{ $entries = $entries | append (dict "id" $id "title" $title "authors" (index $lines 1)
+          "venue" $venue "abbr" $abbr "links" (delimit (after 3 $lines) " ")) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $groups = $groups | append (dict "year" $year "entries" $entries) }}
+{{ end }}
+{{ $preprints := where $groups "year" "Preprints" }}
+{{ $years := where $groups "year" "ne" "Preprints" }}
+{{ if eq $archive "publications" }}
+  {{ $numberedYears := slice }}
+  {{ $total := 0 }}
+  {{ range sort $years "year" "asc" }}
+    {{ $total = add $total (len .entries) }}
+    {{ $papers := slice }}
+    {{ range $index, $paper := .entries }}
+      {{ $papers = $papers | append (merge $paper (dict "number" (sub $total $index))) }}
+    {{ end }}
+    {{ $numberedYears = $numberedYears | append (dict "year" .year "entries" $papers) }}
+  {{ end }}
+  {{ $years = $numberedYears }}
+{{ end }}
+{{ return ($preprints | append (sort $years "year" "desc")) }}

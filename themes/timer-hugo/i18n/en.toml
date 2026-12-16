@@ -1,0 +1,44 @@
+[lab_previous]
+other = "Previous slide"
+
+[lab_next]
+other = "Next slide"
+
+[lab_play]
+other = "Play slideshow"
+
+[lab_pause]
+other = "Pause slideshow"
+
+[lab_navigation]
+other = "Main navigation"
+
+[lab_toggle_navigation]
+other = "Toggle navigation"
+
+[lab_submenu]
+other = "{{ .Name }} submenu"
+
+[lab_logo]
+other = "QN-LAB logo"
+
+[lab_explore]
+other = "Explore the Lab"
+
+[lab_research]
+other = "Research Areas"
+
+[lab_all_highlights]
+other = "View All Highlights"
+
+[lab_latest_news]
+other = "Latest News"
+
+[lab_all_news]
+other = "View All News"
+
+[lab_publications]
+other = "Publications"
+
+[lab_all_publications]
+other = "View All Publications"

@@ -1,0 +1,44 @@
+[lab_previous]
+other = "上一张"
+
+[lab_next]
+other = "下一张"
+
+[lab_play]
+other = "开始轮播"
+
+[lab_pause]
+other = "暂停轮播"
+
+[lab_navigation]
+other = "主导航"
+
+[lab_toggle_navigation]
+other = "展开或收起导航"
+
+[lab_submenu]
+other = "{{ .Name }}子菜单"
+
+[lab_logo]
+other = "QN-LAB 实验室标志"
+
+[lab_explore]
+other = "探索实验室"
+
+[lab_research]
+other = "研究方向"
+
+[lab_all_highlights]
+other = "查看全部亮点"
+
+[lab_latest_news]
+other = "最新新闻"
+
+[lab_all_news]
+other = "查看全部新闻"
+
+[lab_publications]
+other = "研究论文"
+
+[lab_all_publications]
+other = "查看全部论文"

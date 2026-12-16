@@ -1,33 +1,50 @@
 {{ if .Site.Params.banner.enable }}
-{{ "<!-- Slider Section Start -->" | safeHTML }}
-<section id="hero-area" style='background-image: url("{{ .Site.Params.banner.bgImage | absURL }}");'>
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 text-center">
-        <div class="block wow fadeInUp" data-wow-delay=".3s">
-          {{ "<!-- Slider -->" | safeHTML}}
-          <section class="cd-intro">
-            <h1 class="wow fadeInUp animated cd-headline slide" data-wow-delay=".4s">
-              {{ with .Site.Params.banner.heading }}<span>{{ . }}</span>{{ end }}
-              <br>
-              <span class="cd-words-wrapper text-center">
-                {{ range $index, $element := .Site.Params.banner.flipText }}
-                <b class="{{if eq $index 0}}is-visible{{end}}" style="white-space: normal;">{{.title}}</b>
-                {{ end }}
-              </span>
-            </h1>
-          </section>
-          {{ with .Site.Params.banner.description }}<h2 class="wow fadeInUp animated" data-wow-delay=".6s">{{ . }}</h2>
-          {{ end }}
-          {{ if .Site.Params.banner.btn }}
-          <a class="btn-lines dark light wow fadeInUp animated btn btn-default btn-green hvr-bounce-to-right"
-            data-wow-delay=".9s" href="{{ .Site.Params.banner.btnURL }}"
-            target="_blank">{{ .Site.Params.banner.btnText }}</a>
-          {{ end }}
-        </div>
+{{ $banner := .Site.Params.banner }}
+{{ $about := .Site.Params.about }}
+{{ $slides := slice }}
+{{ range .Params.slides }}
+  {{ if and .image .title }}
+    {{ $slides = $slides | append . }}
+  {{ end }}
+{{ end }}
+{{ $slides = first 5 $slides }}
+<section class="lab-hero" aria-label="{{ $about.title }}">
+  <div class="lab-hero-inner">
+    <div class="lab-slide lab-hero-intro">
+      {{ with $banner.bgImage }}
+        <img class="lab-hero-image" src="{{ . | relURL }}" alt="" fetchpriority="high">
+      {{ end }}
+      <div class="lab-shell">
+        <h1>{{ .Site.Title }}</h1>
+        {{ with $banner.description }}<p class="lab-hero-description">{{ . }}</p>{{ end }}
+        {{ with $banner.heading }}<p class="lab-hero-topic-heading">{{ . }}</p>{{ end }}
+        {{ with $banner.flipText }}
+          <ul class="lab-hero-topics">
+            {{ range . }}<li>{{ .title }}</li>{{ end }}
+          </ul>
+        {{ end }}
       </div>
     </div>
+    {{ range $slides }}
+      <div class="lab-slide lab-hero-story{{ if eq .fit "contain" }} lab-slide-contain{{ end }}"
+           style="--slide-image: url('{{ .image | relURL }}')" inert>
+        <h2 class="lab-shell">{{ .title }}</h2>
+      </div>
+    {{ end }}
   </div>
+  {{ if $slides }}
+    <div class="lab-slide-controls" hidden>
+      <button type="button" data-step="-1" aria-label="{{ i18n "lab_previous" }}"><i class="ion-ios-arrow-left" aria-hidden="true"></i></button>
+      <button type="button" class="lab-slide-dot" aria-label="{{ $about.title }}" aria-current="true"></button>
+      {{ range $slides }}
+        <button type="button" class="lab-slide-dot" aria-label="{{ .title }}"></button>
+      {{ end }}
+      <button type="button" data-step="1" aria-label="{{ i18n "lab_next" }}"><i class="ion-ios-arrow-right" aria-hidden="true"></i></button>
+      <button type="button" class="lab-slide-toggle" data-play="{{ i18n "lab_play" }}" data-pause="{{ i18n "lab_pause" }}">
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+    <script src="{{ "js/hero.js" | relURL }}" defer></script>
+  {{ end }}
 </section>
-{{ "<!-- Slider Section End -->" | safeHTML }}
 {{ end }}

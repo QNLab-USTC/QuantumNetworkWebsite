@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main class="lab-archive lab-highlights">
+  <header class="lab-archive-header">
+    <div class="lab-shell">
+      <h1>{{ i18n "lab_all_highlights" }}</h1>
+    </div>
+  </header>
+  <div class="lab-shell lab-section">
+    {{ partial "lab/highlight-cards.html" (dict "entries" (partial "lab/highlight-pages.html" .) "archive" true) }}
+  </div>
+  {{ partial "cta.html" . }}
+</main>
+{{ end }}

@@ -1,0 +1,6 @@
+{{ $year := int .year }}
+{{ $month := int .entry.month }}
+<li class="lab-news-entry">
+  <time class="lab-entry-date" datetime="{{ printf "%04d-%02d" $year $month }}">{{ printf "%04d.%02d" $year $month }}</time>
+  <div class="lab-news-body">{{ .entry.body | markdownify }}</div>
+</li>

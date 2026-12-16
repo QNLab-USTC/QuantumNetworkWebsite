@@ -1,0 +1,30 @@
+{{ $paper := .paper }}
+{{ $anchor := printf "paper-%s" $paper.id }}
+<li class="lab-paper{{ if $paper.number }} lab-published{{ end }}"{{ if not .archiveURL }} id="{{ $anchor }}"{{ end }}>
+  {{ with $paper.number }}
+    <div class="lab-paper-meta">
+      <span class="lab-paper-number">{{ . }}.</span>
+      {{ with $paper.abbr }}<span class="lab-venue-badge">{{ . }}</span>{{ end }}
+      {{ if $.archiveURL }}<span class="lab-entry-date">{{ $.year }}</span>{{ end }}
+    </div>
+  {{ end }}
+  <h3>
+    {{ if .archiveURL }}
+      <a href="{{ printf "%s#%s" .archiveURL $anchor }}">{{ $paper.title | markdownify }}</a>
+    {{ else }}
+      {{ $paper.title | markdownify }}
+    {{ end }}
+  </h3>
+  <p class="lab-paper-authors">{{ $paper.authors | markdownify }}</p>
+  <p class="lab-paper-venue">{{ $paper.venue | markdownify }}</p>
+  {{ if and (not .archiveURL) (or $paper.links .bibtex) }}
+    <div class="lab-paper-actions">
+      {{ with $paper.links }}
+        {{ . | replaceRE `\[([^\]]+)\]\(\)` `<span class="lab-link-unavailable" aria-disabled="true">$1</span>` | markdownify }}
+      {{ end }}
+      {{ with .bibtex }}
+        <button type="button" data-citation="{{ . }}" aria-haspopup="dialog">BibTeX</button>
+      {{ end }}
+    </div>
+  {{ end }}
+</li>

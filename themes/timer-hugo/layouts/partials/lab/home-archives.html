@@ -1,0 +1,41 @@
+{{ range where site.Home.AllTranslations "Language.Lang" "en" }}
+  {{ $news := slice }}
+  {{ range partial "lab/archive-groups.html" (.Site.GetPage "/news") }}
+    {{ $year := .year }}
+    {{ range .entries }}
+      {{ $news = $news | append (dict "year" $year "entry" .) }}
+    {{ end }}
+  {{ end }}
+  {{ with first 5 $news }}
+    <section class="lab-section lab-latest-news" id="latest-news" aria-labelledby="lab-news-title">
+      <div class="lab-shell">
+        <h2 class="lab-section-title" id="lab-news-title">{{ i18n "lab_latest_news" }}</h2>
+        <ol class="lab-news-list" lang="en">
+          {{ range . }}{{ partial "lab/news-entry.html" . }}{{ end }}
+        </ol>
+        <a class="lab-section-link" href="{{ "news/" | relURL }}">{{ i18n "lab_all_news" }} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  {{ end }}
+
+  {{ $archiveURL := "publication/" | relURL }}
+  {{ $papers := slice }}
+  {{ $groups := partial "lab/archive-groups.html" (.Site.GetPage "/publication") }}
+  {{ range where $groups "year" "ne" "Preprints" }}
+    {{ $year := .year }}
+    {{ range .entries }}
+      {{ $papers = $papers | append (dict "year" $year "paper" . "archiveURL" $archiveURL) }}
+    {{ end }}
+  {{ end }}
+  {{ with first 4 $papers }}
+    <section class="lab-section lab-latest-publications" id="publications" aria-labelledby="lab-publications-title">
+      <div class="lab-shell">
+        <h2 class="lab-section-title" id="lab-publications-title">{{ i18n "lab_publications" }}</h2>
+        <ol class="lab-paper-grid" lang="en">
+          {{ range . }}{{ partial "lab/publication-entry.html" . }}{{ end }}
+        </ol>
+        <a class="lab-section-link" href="{{ $archiveURL }}">{{ i18n "lab_all_publications" }} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}
