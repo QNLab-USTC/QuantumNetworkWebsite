@@ -1,0 +1,17 @@
+{
+  "IEEE Journal on Selected Areas in Communications": "JSAC",
+  "IEEE Transactions on Networking": "TON",
+  "IEEE/ACM Transactions on Networking": "TON",
+  "IEEE Transactions on Communications": "TCOM",
+  "IEEE Transactions on Network and Service Management": "TNSM",
+  "IEEE Transactions on Network Science and Engineering": "TNSE",
+  "IEEE Transactions on Quantum Engineering": "TQE",
+  "IEEE Communications Surveys and Tutorials": "COMST",
+  "IEEE Communications Surveys & Tutorials": "COMST",
+  "IEEE Communications Magazine": "ComMag",
+  "IEEE Network": "MNET",
+  "China Communications": "JCC",
+  "Nature Communications": "Nat Commun",
+  "Communications Physics": "Commun Phys",
+  "Quantum Information Processing": "Quantum Inf Process"
+}
